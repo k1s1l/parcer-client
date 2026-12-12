@@ -6,133 +6,200 @@
 <title>Парсер клиентов</title>
 <style>
   :root {
-    --bg: #f4f6fa;
-    --card: #ffffff;
-    --text: #1d2433;
-    --muted: #6b7385;
-    --border: #e2e6ee;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --danger: #dc2626;
-    --danger-bg: #fef2f2;
-    --ok: #15803d;
-    --ok-bg: #f0fdf4;
-    --warn: #b45309;
-    --warn-bg: #fffbeb;
-    --radius: 12px;
+    color-scheme: dark;
+    --bg: #0a0a0b;
+    --card: #141416;
+    --card-2: #1b1b1e;
+    --input: #101012;
+    --text: #ececef;
+    --muted: #8b8b94;
+    --label: #b4b4bc;
+    --border: #26262b;
+    --border-strong: #34343a;
+    --accent: #f4f4f5;
+    --accent-text: #0a0a0b;
+    --link: #93c5fd;
+    --danger: #f87171;
+    --danger-bg: rgba(248,113,113,.08);
+    --ok: #4ade80;
+    --ok-bg: rgba(74,222,128,.08);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251,191,36,.08);
+    --star: #fbbf24;
+    --radius: 14px;
   }
   * { box-sizing: border-box; }
+  html { background: var(--bg); }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--bg);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(1200px 500px at 50% -200px, rgba(255,255,255,.06), transparent 70%),
+      var(--bg);
     color: var(--text);
     font-size: 15px;
-    line-height: 1.45;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
   }
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 60px; }
-  header h1 { margin: 0 0 4px; font-size: 26px; }
-  header p { margin: 0 0 18px; color: var(--muted); }
+  ::selection { background: rgba(255,255,255,.2); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 32px 18px 70px; }
+
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  .logo {
+    width: 46px; height: 46px; flex: 0 0 46px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #2a2a2f, #111113);
+    border: 1px solid var(--border-strong);
+    display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .logo svg { width: 22px; height: 22px; }
+  header h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .badge-ua {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--label);
+    border: 1px solid var(--border-strong); border-radius: 99px;
+    padding: 2px 10px 2px 6px; margin-left: 6px; vertical-align: middle;
+  }
+  .badge-ua i { width: 14px; height: 10px; border-radius: 2px; background: linear-gradient(#0057b7 50%, #ffd700 50%); display: inline-block; }
 
   .card {
-    background: var(--card);
+    background: linear-gradient(180deg, var(--card-2), var(--card));
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px;
+    padding: 20px;
     margin-bottom: 16px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px rgba(0,0,0,.35);
   }
-  .card h2 { font-size: 16px; margin: 0 0 12px; }
+  .card h2 {
+    font-size: 13px; margin: 0 0 16px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card h2 .n {
+    width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-text); font-size: 12px; letter-spacing: 0;
+  }
 
-  .grid { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); }
   .grid .span2 { grid-column: span 2; }
   .grid .span4 { grid-column: span 4; }
-  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #374151; }
-  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--label); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .hint b { color: var(--label); font-weight: 600; }
+  code { background: #222226; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
   input[type=text], input[type=password], input[type=number], input[type=search], select {
     width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    padding: 11px 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
     font-size: 15px;
-    background: #fff;
+    font-family: inherit;
+    background: var(--input);
     color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
   }
-  input:focus, select:focus { outline: 2px solid #bfd3fe; border-color: var(--accent); }
+  input::placeholder { color: #5c5c64; }
+  select {
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b8b94' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 13px center; padding-right: 34px;
+  }
+  select option { background: #141416; color: var(--text); }
+  input:focus, select:focus { outline: none; border-color: #6b6b75; box-shadow: 0 0 0 3px rgba(255,255,255,.07); }
 
   .keyrow { display: flex; gap: 8px; }
   .keyrow input { flex: 1; min-width: 0; }
 
   button {
-    font: inherit;
-    border: 1px solid var(--border);
-    background: #fff;
+    font: inherit; font-size: 14px; font-weight: 500;
+    border: 1px solid var(--border-strong);
+    background: #1c1c1f;
     color: var(--text);
     padding: 10px 16px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     white-space: nowrap;
+    transition: background .15s, border-color .15s, transform .05s;
   }
-  button:hover { background: #f3f4f6; }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-  button.primary:hover:not(:disabled) { background: var(--accent-hover); }
-  button.danger { color: var(--danger); border-color: #fecaca; }
+  button:hover:not(:disabled) { background: #26262a; border-color: #45454c; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; padding: 10px 26px; }
+  button.primary:hover:not(:disabled) { background: #d4d4d8; border-color: #d4d4d8; }
+  button.danger { color: var(--danger); }
 
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-size: 12.5px; padding: 4px 11px; border-radius: 99px;
+    background: transparent; border: 1px solid var(--border-strong); color: var(--label);
+  }
+  .chip:hover:not(:disabled) { background: #222226; color: var(--text); }
+  .chip.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .chip.strong { border-style: dashed; color: var(--text); }
 
-  .msg { padding: 10px 14px; border-radius: 8px; margin-top: 12px; font-size: 14px; display: none; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+
+  .msg { padding: 11px 14px; border-radius: 10px; margin-top: 14px; font-size: 14px; display: none; }
   .msg.show { display: block; }
-  .msg.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-  .msg.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; }
-  .msg.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+  .msg.error { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(248,113,113,.25); }
+  .msg.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(74,222,128,.25); }
+  .msg.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(251,191,36,.25); }
 
-  .progress { margin-top: 14px; display: none; }
+  .progress { margin-top: 16px; display: none; }
   .progress.show { display: block; }
-  .bar { height: 8px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
-  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .25s; }
-  .progress .ptext { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .bar { height: 6px; background: #222226; border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, #a1a1aa, #fafafa); transition: width .25s; }
+  .progress .ptext { font-size: 13px; color: var(--muted); margin-top: 8px; }
 
   .filters { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
   .filters .f { min-width: 140px; }
   .filters .f.grow { flex: 1; min-width: 200px; }
-  .check { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; margin: 0; padding: 10px 0; cursor: pointer; }
-  .check input { width: 18px; height: 18px; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; margin: 0; padding: 10px 0; cursor: pointer; color: var(--text); }
+  .check input { width: 17px; height: 17px; accent-color: #e4e4e7; }
 
-  .stats { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+  .stats { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
 
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
   th {
-    background: #f9fafb;
-    font-size: 13px;
-    color: #374151;
+    background: #18181b;
+    font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--muted);
     position: sticky; top: 0;
     cursor: pointer;
     user-select: none;
     white-space: nowrap;
   }
-  th:hover { background: #f1f3f7; }
-  th .arrow { color: var(--accent); font-size: 11px; margin-left: 3px; }
-  tbody tr:hover { background: #f8faff; }
-  td a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  th:hover { color: var(--text); }
+  th .arrow { color: var(--text); font-size: 10px; margin-left: 4px; }
+  tbody tr { transition: background .1s; }
+  tbody tr:hover { background: #1a1a1d; }
+  td.idx { color: #5c5c64; }
+  td.name-cell { font-weight: 600; }
+  td a { color: var(--link); text-decoration: none; word-break: break-all; }
   td a:hover { text-decoration: underline; }
   td.num { white-space: nowrap; }
-  .empty { padding: 30px; text-align: center; color: var(--muted); }
-  .tag { display: inline-block; font-size: 12px; background: #eef2ff; color: #3730a3; padding: 1px 8px; border-radius: 99px; }
-  .closed { color: var(--danger); font-size: 12px; }
+  .star { color: var(--star); }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+  .tag { display: inline-block; font-size: 12px; background: #232327; color: var(--label); padding: 2px 9px; border-radius: 99px; border: 1px solid var(--border-strong); }
+  .closed { color: var(--danger); font-size: 12px; font-weight: 400; }
 
-  details summary { cursor: pointer; color: var(--accent); font-size: 14px; }
-  details ol { padding-left: 20px; font-size: 14px; }
+  footer { text-align: center; color: #55555c; font-size: 12px; margin-top: 28px; }
 
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr 1fr; }
     .grid .span2, .grid .span4 { grid-column: span 2; }
   }
   @media (max-width: 700px) {
-    .wrap { padding: 14px 10px 40px; }
+    .wrap { padding: 20px 12px 40px; }
     header h1 { font-size: 22px; }
-    .card { padding: 14px; }
+    .badge-ua { display: none; }
+    .card { padding: 16px; }
     .grid { grid-template-columns: 1fr; }
     .grid .span2, .grid .span4 { grid-column: span 1; }
     .actions button { flex: 1; }
@@ -143,23 +210,26 @@
     table, tbody, tr, td { display: block; width: 100%; }
     thead { display: none; }
     tbody tr {
-      background: #fff;
+      background: linear-gradient(180deg, var(--card-2), var(--card));
       border: 1px solid var(--border);
       border-radius: var(--radius);
       margin-bottom: 10px;
-      padding: 8px 4px;
+      padding: 10px 4px;
     }
-    td { border: none; padding: 4px 10px; display: flex; gap: 10px; }
+    tbody tr:hover { background: linear-gradient(180deg, var(--card-2), var(--card)); }
+    td { border: none; padding: 4px 12px; display: flex; gap: 10px; }
     td::before {
       content: attr(data-label);
-      flex: 0 0 90px;
+      flex: 0 0 86px;
       color: var(--muted);
       font-size: 12px;
       padding-top: 2px;
     }
-    td.name-cell { font-weight: 600; font-size: 15px; }
+    td.name-cell { font-size: 16px; padding-bottom: 8px; }
     td.name-cell::before { display: none; }
     td.idx { display: none; }
+    td.empty { display: block; }
+    td.empty::before { display: none; }
     .sort-mobile { display: flex !important; }
   }
   .sort-mobile { display: none; gap: 8px; margin-bottom: 10px; }
@@ -169,13 +239,16 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>🔎 Парсер клиентов</h1>
-    <p>Поиск компаний по нише и городу через Google Places API с экспортом в Excel и CSV.</p>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fafafa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+    <div>
+      <h1>Парсер клиентов <span class="badge-ua"><i></i>Украина</span></h1>
+      <p>Поиск компаний по нише и городу через Google Places API · экспорт в Excel и CSV</p>
+    </div>
   </header>
 
   <!-- Ключ API -->
   <section class="card">
-    <h2>1. Ключ Google API</h2>
+    <h2><span class="n">1</span>Ключ Google API</h2>
     <label for="apiKey">API-ключ (хранится только в этом браузере, в localStorage)</label>
     <div class="keyrow">
       <input type="password" id="apiKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
@@ -188,16 +261,18 @@
 
   <!-- Форма поиска -->
   <section class="card">
-    <h2>2. Параметры поиска</h2>
+    <h2><span class="n">2</span>Параметры поиска</h2>
     <form id="searchForm" autocomplete="off">
       <div class="grid">
         <div class="span2">
           <label for="query">Ниша / запрос</label>
-          <input type="text" id="query" placeholder="например: стоматологии" required>
+          <input type="text" id="query" placeholder="например: стоматології" required>
+          <div class="chips" id="nicheChips"></div>
         </div>
         <div class="span2">
           <label for="cities">Город или регион (можно несколько через запятую)</label>
-          <input type="text" id="cities" placeholder="например: Киев, Львов, Одесса" required>
+          <input type="text" id="cities" placeholder="например: Київ, Львів, Одеса" required>
+          <div class="chips" id="cityChips"></div>
         </div>
         <div>
           <label for="lang">Язык результатов</label>
@@ -240,7 +315,7 @@
       <div class="actions">
         <button type="submit" class="primary" id="searchBtn">Найти</button>
         <button type="button" class="danger" id="stopBtn" disabled>Остановить</button>
-        <label class="check" style="margin-left:4px">
+        <label class="check">
           <input type="checkbox" id="appendMode"> добавлять к текущим результатам
         </label>
       </div>
@@ -254,7 +329,7 @@
 
   <!-- Результаты -->
   <section class="card">
-    <h2>3. Результаты</h2>
+    <h2><span class="n">3</span>Результаты</h2>
     <div class="filters">
       <div class="f grow">
         <label for="textFilter">Поиск в таблице</label>
@@ -295,6 +370,7 @@
       <tbody id="tbody"><tr><td class="empty" colspan="11">Нет данных</td></tr></tbody>
     </table>
   </div>
+  <footer>Данные: Google Places API (New). Ключ хранится только в вашем браузере.</footer>
 </div>
 
 <script>
@@ -692,7 +768,7 @@
           <td data-label="Адрес">${esc(r.address) || '—'}</td>
           <td class="num" data-label="Телефон">${r.phone ? `<a href="tel:${esc(r.phone.replace(/[^\d+]/g, ''))}">${esc(r.phone)}</a>` : '—'}</td>
           <td data-label="Сайт">${r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener">${esc(shortUrl(r.website))}</a>` : '—'}</td>
-          <td class="num" data-label="Рейтинг">${r.rating != null ? '★ ' + r.rating.toFixed(1) : '—'}</td>
+          <td class="num" data-label="Рейтинг">${r.rating != null ? '<span class="star">★</span> ' + r.rating.toFixed(1) : '—'}</td>
           <td class="num" data-label="Отзывы">${r.reviews != null ? r.reviews : '—'}</td>
           <td data-label="Город">${esc(r.city)}</td>
           <td data-label="Карта">${r.mapsUrl ? `<a href="${esc(r.mapsUrl)}" target="_blank" rel="noopener">Открыть ↗</a>` : '—'}</td>
@@ -814,15 +890,57 @@
         if (f.skipClosed) $('skipClosed').value = f.skipClosed;
       } else {
         // язык по умолчанию — по языку браузера (украинский или русский)
-        const nl = (navigator.language || '').toLowerCase();
-        $('lang').value = nl.startsWith('ru') ? 'ru' : 'uk';
+        $('lang').value = 'uk';
+        $('region').value = 'ua';
       }
     } catch (e) { /* повреждённые данные — игнорируем */ }
+  }
+
+  /* ---------- Быстрый выбор: Украина ---------- */
+  const UA_TOP = ['Київ', 'Харків', 'Одеса', 'Дніпро', 'Львів', 'Запоріжжя', 'Вінниця', 'Полтава'];
+  const UA_OBLAST_CENTERS = ['Київ', 'Харків', 'Одеса', 'Дніпро', 'Львів', 'Запоріжжя', 'Вінниця', 'Полтава',
+    'Миколаїв', 'Херсон', 'Чернігів', 'Черкаси', 'Хмельницький', 'Чернівці', 'Житомир', 'Суми', 'Рівне',
+    'Івано-Франківськ', 'Тернопіль', 'Кропивницький', 'Луцьк', 'Ужгород'];
+  const NICHES = ['стоматології', 'автосервіси', 'салони краси', 'фітнес-клуби', 'ресторани', 'юристи', 'нерухомість', 'ветклініки'];
+
+  function citiesList() { return $('cities').value.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean); }
+  function syncCityChips() {
+    const cur = new Set(citiesList().map((c) => c.toLowerCase()));
+    document.querySelectorAll('#cityChips .chip[data-city]').forEach((b) => b.classList.toggle('on', cur.has(b.dataset.city.toLowerCase())));
+  }
+  function initChips() {
+    $('nicheChips').innerHTML = NICHES.map((n) => `<button type="button" class="chip" data-niche="${n}">${n}</button>`).join('');
+    $('nicheChips').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-niche]'); if (!b) return;
+      $('query').value = b.dataset.niche;
+    });
+    $('cityChips').innerHTML = UA_TOP.map((c) => `<button type="button" class="chip" data-city="${c}">${c}</button>`).join('') +
+      `<button type="button" class="chip strong" id="allCenters">Все обласні центри (${UA_OBLAST_CENTERS.length})</button>` +
+      `<button type="button" class="chip" id="clearCities">✕</button>`;
+    $('cityChips').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.id === 'allCenters') {
+        $('cities').value = UA_OBLAST_CENTERS.join(', ');
+        $('region').value = 'ua';
+        showMsg($('searchMsg'), 'warn', `Выбрано ${UA_OBLAST_CENTERS.length} городов. При «60 на город» это до ${UA_OBLAST_CENTERS.length * 6} запросов к API — для пробы поставьте «20 на город».`);
+      } else if (b.id === 'clearCities') {
+        $('cities').value = '';
+      } else {
+        const list = citiesList();
+        const i = list.findIndex((c) => c.toLowerCase() === b.dataset.city.toLowerCase());
+        if (i >= 0) list.splice(i, 1); else list.push(b.dataset.city);
+        $('cities').value = list.join(', ');
+      }
+      syncCityChips();
+    });
+    $('cities').addEventListener('input', syncCityChips);
+    syncCityChips();
   }
 
   /* ---------- Обработчики ---------- */
   function init() {
     restoreForm();
+    initChips();
 
     // мобильная сортировка
     $('sortMobileSelect').innerHTML = '<option value="">Сортировка…</option>' +
